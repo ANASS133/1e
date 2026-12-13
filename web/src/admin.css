@@ -1,0 +1,452 @@
+.admin {
+  --bg: #f5f7fc;
+  --card: #fff;
+  --edge: #dfe4ee;
+  --ink: #152341;
+  --muted: #667389;
+  --tint: #eaf0ff;
+  --blue: #1647d8;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+.admin.dark {
+  --bg: #101728;
+  --card: #19243a;
+  --edge: #30405c;
+  --ink: #ecf0fa;
+  --muted: #b2bfd7;
+  --tint: #203865;
+  --blue: #97b8ff;
+  color-scheme: dark;
+}
+.admin aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: var(--card);
+  border-right: 1px solid var(--edge);
+  padding: 25px 14px;
+  z-index: 3;
+  width: 255px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.admin .brand {
+  font-size: 23px;
+  margin: 0 9px 24px;
+}
+.admin nav {
+  flex: 1;
+  margin-bottom: 16px;
+}
+.admin aside button,
+.admin .btn,
+.admin .toast,
+.row-controls button,
+.pagination,
+.editor label,
+.admin header,
+.find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin aside button {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-weight: 550;
+  color: var(--muted);
+  text-align: left;
+}
+.admin svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+.admin aside .active,
+.admin aside button:hover,
+.admin .btn:hover,
+.admin .kpis button:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.admin main {
+  margin-left: 255px;
+}
+.admin header {
+  height: 72px;
+  background: var(--card);
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+  padding: 0 4%;
+  color: var(--muted);
+  font-weight: 550;
+}
+.admin header small {
+  color: #16a079;
+}
+.admin section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 92%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+.admin h1 {
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -1.15px;
+}
+.admin h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.admin p,
+.admin small {
+  color: var(--muted);
+}
+.admin .panel {
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 4px 10px #0c183004;
+  min-width: 0;
+}
+.kpis,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpis button {
+  padding: 22px;
+  text-align: start;
+  color: var(--muted);
+  font-weight: 550;
+}
+.kpis svg {
+  float: right;
+}
+.kpis b {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.pair {
+  grid-template-columns: 1fr 1fr;
+}
+.graph,
+.editor {
+  padding: 24px;
+  display: flex;
+  gap: 14px;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.graph span {
+  display: flex;
+  justify-content: space-between;
+  text-transform: capitalize;
+}
+.graph progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--blue);
+}
+.editor summary {
+  font-weight: 650;
+}
+.editor details p {
+  margin: 10px 0;
+}
+.mapping,
+.mapping div,
+.tools,
+.row-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin input:not([type="checkbox"]),
+.admin textarea,
+.admin select,
+.admin .btn,
+.find {
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  padding: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+}
+.admin input::file-selector-button {
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 620;
+  margin-right: 16px;
+}
+.admin .btn {
+  font-weight: 620;
+  justify-content: center;
+  gap: 7px;
+}
+.admin .fill,
+.admin .fill:hover {
+  background: #1546d7;
+  color: white;
+}
+.admin .fill:hover {
+  background: #1234a0;
+}
+.tools {
+  padding: 16px;
+}
+.admin .find input {
+  padding: 0;
+  border: none;
+  width: 100%;
+  outline: none;
+}
+.find {
+  flex: 1;
+  min-width: 155px;
+}
+.find:focus-within {
+  border-color: var(--blue);
+}
+.records {
+  overflow: hidden;
+}
+.scroll {
+  overflow: auto;
+}
+.admin table {
+  width: 100%;
+  text-align: start;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+.admin td,
+.admin th {
+  text-align: left;
+  padding: 14px 17px;
+  border-block: 1px solid var(--edge);
+  min-width: max-content;
+  white-space: nowrap;
+}
+.admin td:has(details) {
+  white-space: pre-wrap;
+  min-width: 230px;
+  max-width: 350px;
+  overflow-wrap: anywhere;
+}
+.admin th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--bg);
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 54px;
+  color: var(--muted);
+}
+.empty svg {
+  width: 26px;
+  height: 26px;
+}
+.pagination {
+  justify-content: flex-end;
+  padding: 12px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pagination span {
+  margin-right: auto;
+}
+.row-controls {
+  flex-wrap: nowrap;
+}
+.admin .row-controls button {
+  gap: 5px;
+}
+.row-controls button:hover,
+.admin .blue {
+  color: var(--blue);
+}
+.tag {
+  padding: 4px 10px;
+  background: var(--bg);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 560;
+}
+.tag.mx,
+.tag.done,
+.tag.paid,
+.tag.sent,
+.tag.confirmed {
+  color: #127449;
+  background: #e1f6eb;
+}
+.tag.failed,
+.tag.bounced,
+.tag.suppressed {
+  background: #fff0e9;
+  color: #ab3415;
+}
+.admin .toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  max-width: 90%;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 12px;
+  padding: 16px 22px;
+  z-index: 4;
+}
+.admin .toggle,
+.admin aside .toggle {
+  display: none;
+}
+.signin {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.signin .panel {
+  width: min(100%, 400px);
+  padding: 36px;
+}
+.signin .brand {
+  margin: 0 0 20px;
+}
+.signin h1 {
+  font-size: 24px;
+}
+@media (max-width: 1120px) {
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 890px) {
+  .admin main {
+    margin: 0;
+  }
+  .admin aside:not(.open) {
+    display: none;
+  }
+  .admin aside {
+    box-shadow: 0 0 0 100vw #0b143c60;
+  }
+  .admin .toggle,
+  .admin aside .toggle {
+    display: block;
+    width: auto;
+  }
+  .admin aside .toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .admin aside .brand {
+    font-size: 20px;
+  }
+  .admin header span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .pair {
+    grid-template-columns: 100%;
+  }
+  .graph,
+  .editor,
+  .kpis button {
+    padding: 15px;
+  }
+  .kpis {
+    gap: 10px;
+  }
+  .kpis svg {
+    display: none;
+  }
+  .kpis b {
+    font-size: 23px;
+  }
+  .tools .find {
+    flex-basis: 100%;
+  }
+  .admin section {
+    gap: 16px;
+  }
+  .admin h1 {
+    font-size: 26px;
+  }
+}
+.service-form,
+.connection-grid,
+.connector {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.service-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.connection-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.connector {
+  padding: 22px;
+  text-align: start;
+  align-content: start;
+  grid-template-rows: auto 1fr auto auto;
+}
+.connector:hover {
+  box-shadow: 0 0 0 2px var(--blue) !important;
+}
+.connector b {
+  font-size: 16px;
+}
+.connection-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+.connection-state.available {
+  color: #13754e;
+}
+.dark .connection-state.available {
+  color: #79debd;
+}
+.remote-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.remote-row > div {
+  flex: 1;
+  min-width: 145px;
+}
+.service-form label {
+  flex-wrap: wrap;
+}

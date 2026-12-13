@@ -1,0 +1,72 @@
+name: one-euro
+x-service: &service
+  image: one-euro:local
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://euro:${POSTGRES_PASSWORD:?Run scripts/setup.py}@db:5432/euro
+    REDIS_URL: redis://redis:6379/0
+    DATA_DIR: /srv/data
+  volumes:
+    - snapshots:/srv/data
+  init: true
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: euro
+      POSTGRES_DB: euro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.py}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U euro -d euro"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  redis:
+    image: redis:7.4-bookworm
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - cache:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  migrate:
+    <<: *service
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *service
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/public',timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 4
+  worker:
+    <<: *service
+    command: ["celery", "-A", "app.worker:celery", "worker", "--loglevel=INFO", "--concurrency=2"]
+    stop_grace_period: 90s
+  beat:
+    <<: *service
+    command: ["celery", "-A", "app.worker:celery", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat"]
+volumes:
+  pg:
+  cache:
+  snapshots:

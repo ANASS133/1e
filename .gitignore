@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.local/
+*.db*
+node_modules/
+dist/
+test-results/
+playwright-report/
+.pytest_cache/
+.ruff_cache/
+backups/
+*.log
+*.dump
+data/
+The-Euro-Project-source.zip

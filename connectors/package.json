@@ -1,0 +1,13 @@
+{
+  "name": "one-euro-connectors",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@crawlee/basic": "4.0.0",
+    "cheerio": "1.2.0",
+    "mailpop": "1.0.10"
+  }
+}
