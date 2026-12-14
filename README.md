@@ -146,3 +146,4 @@ docker compose exec -T db psql -U euro -d euro_restore -c "SELECT count(*) FROM 
 ```
 
 Keep a matching encrypted copy of secrets and any pending snapshot files. Database dumps exclude files, broker state and email previews. Reconcile external payment and SMTP outcomes, invalidate restored sessions and review outstanding jobs and suppressions before switching the deployment to a restored database. Avoid re-sending messages already accepted externally.
+# 1e
